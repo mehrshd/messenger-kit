@@ -28,6 +28,7 @@
 
 ## ⚡ Get Started in 60 Seconds
 
+  <div align="center">
 <table>
   <tr>
     <td width="33%" bgcolor="#171329" align="center">
@@ -67,6 +68,7 @@
     </td>
   </tr>
 </table>
+  </div>
 
 > [!TIP]
 > **Just need the frontend SDK?** Install `messenger-kit` and import it from `messenger-kit/client`. Database credentials belong only to the backend environment — never put them in a browser-exposed frontend `.env` file.
