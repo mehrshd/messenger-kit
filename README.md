@@ -26,6 +26,180 @@
 </div>
 
 
+## ⚡ Get Started in 60 Seconds
+
+<table>
+  <tr>
+    <td width="33%" bgcolor="#171329" align="center">
+      <br/>
+      <img src="https://img.shields.io/badge/01-INSTALL-8B5CF6?style=for-the-badge&labelColor=211A38" />
+      <br/><br/>
+      <strong>Install the package</strong>
+      <br/>
+      <sub>Bring the backend and SDK into your project.</sub>
+      <br/><br/>
+      <code>npm install messenger-kit</code>
+      <br/><br/>
+    </td>
+    <td width="33%" bgcolor="#171329" align="center">
+      <br/>
+      <img src="https://img.shields.io/badge/02-CONFIGURE-3178C6?style=for-the-badge&labelColor=172554" />
+      <br/><br/>
+      <strong>Configure your environment</strong>
+      <br/>
+      <sub>Connect MariaDB, MongoDB, and email.</sub>
+      <br/><br/>
+      <code>cp .env.example .env</code>
+      <br/><br/>
+    </td>
+    <td width="33%" bgcolor="#171329" align="center">
+      <br/>
+      <img src="https://img.shields.io/badge/03-LAUNCH-47A248?style=for-the-badge&labelColor=123524" />
+      <br/><br/>
+      <strong>Prepare and start</strong>
+      <br/>
+      <sub>Run migrations, then launch the API.</sub>
+      <br/><br/>
+      <code>npx messenger-kit migrate</code>
+      <br/>
+      <code>npx messenger-kit</code>
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
+> [!TIP]
+> **Just need the frontend SDK?** Install `messenger-kit` and import it from `messenger-kit/client`. Database credentials belong only to the backend environment — never put them in a browser-exposed frontend `.env` file.
+
+### 🔌 A tiny example
+
+```ts
+import { createMessengerClient } from "messenger-kit/client";
+
+const messenger = createMessengerClient({
+  baseURL: "http://localhost:4000",
+});
+
+// Example: retrieve the signed-in user's conversations
+const conversations = await messenger.chat.getConversations();
+```
+
+---
+
+## 🔐 Environment Setup
+
+The backend reads its configuration from a `.env` file in the directory where you run the CLI. Create it from the example file and update the values for your environment.
+
+```bash
+cp .env.example .env
+```
+
+<table>
+  <tr>
+    <td bgcolor="#211A38" width="34%">
+      <strong>🗄️ MariaDB</strong><br/>
+      <sub>Accounts, sessions, and conversations</sub>
+    </td>
+    <td>
+      <pre><code>DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=messengerv2</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="#172554">
+      <strong>🍃 MongoDB</strong><br/>
+      <sub>Message document storage</sub>
+    </td>
+    <td>
+      <pre><code>MONGO_URI=mongodb://localhost:27017
+MONGO_DB=messenger</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="#123524">
+      <strong>✉️ Email</strong><br/>
+      <sub>Verification and recovery emails</sub>
+    </td>
+    <td>
+      <pre><code>MAIL_USER=your_email@example.com
+MAIL_PASSWORD=your_email_app_password</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td bgcolor="#302047">
+      <strong>⚙️ Server & CORS</strong><br/>
+      <sub>Runtime and allowed frontend origin</sub>
+    </td>
+    <td>
+      <pre><code>NODE_ENV=development
+PORT=4000
+CORS_ORIGIN=http://localhost:5173</code></pre>
+    </td>
+  </tr>
+</table>
+
+<details>
+  <summary><strong>🍃 Using MongoDB authentication?</strong></summary>
+
+  If your MongoDB server requires a username and password, put the credentials in `MONGO_URI`. For example, when the MongoDB user is defined in the `admin` authentication database:
+
+  ```env
+  MONGO_URI=mongodb://username:password@localhost:27017/?authSource=admin
+  MONGO_DB=messenger
+  ```
+
+  Replace the username, password, host, and `authSource` with the values for your MongoDB deployment. If the password contains reserved URI characters (such as `@`, `:`, `/`, `?`, `#`, or `%`), URL-encode those characters before placing it in the URI.
+</details>
+
+<details>
+  <summary><strong>📖 Environment variable reference</strong></summary>
+
+  | Variable | Required | Description |
+  |---|---|---|
+  | `NODE_ENV` | No | Runtime environment. Use `production` when deploying. |
+  | `PORT` | No | HTTP server port. |
+  | `CORS_ORIGIN` | No | Allowed frontend origin(s), according to the backend CORS configuration. |
+  | `DB_HOST` | Yes | MariaDB hostname or IP address. |
+  | `DB_PORT` | No | MariaDB port. Defaults to `3306`. |
+  | `DB_USER` | Yes | MariaDB username. |
+  | `DB_PASSWORD` | No* | MariaDB password. |
+  | `DB_NAME` | Yes | Existing MariaDB database name used by the package. |
+  | `MONGO_URI` | Yes | MongoDB connection URI, including credentials if authentication is enabled. |
+  | `MONGO_DB` | Yes | MongoDB database name used for message storage. |
+  | `MAIL_USER` | For email features | Sender email account. |
+  | `MAIL_PASSWORD` | For email features | Email password or provider-generated app password. |
+
+  `*` An empty MariaDB password may work when the configured database user has no password. Email settings are needed for verification and account-recovery email flows.
+</details>
+
+> [!IMPORTANT]
+> **Keep secrets private.** Do not commit `.env`, publish database credentials, or expose `MONGO_URI`, `DB_PASSWORD`, or `MAIL_PASSWORD` to frontend code. Configure these values on the backend host only.
+
+### ▶️ Initialize the databases and start the backend
+
+Make sure MariaDB and MongoDB are running and reachable, and that the MariaDB database named in `DB_NAME` already exists. Then run:
+
+```bash
+# Apply pending database migrations
+npx messenger-kit migrate
+
+# Start the backend API
+npx messenger-kit
+```
+
+To inspect migration status:
+
+```bash
+npx messenger-kit migrate:status
+```
+
+The CLI applies pending migrations to both databases. The package connects to MongoDB, ensures its required message indexes, connects to MariaDB, and then starts the HTTP server.
+
+---
+
 
 <p align="center">
 
@@ -37,24 +211,9 @@
 
   <img src="https://img.shields.io/badge/MongoDB-Message%20Storage-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
 
-  <img src="https://img.shields.io/badge/npm-1.1.1-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm" />
+  <img src="https://img.shields.io/badge/npm-1.1.2-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm" />
 
 </p>
-
-
-<div align="center">
-
-![BETA BUILD](https://img.shields.io/badge/🚧_BETA_BUILD-FFF0B3?style=for-the-badge&labelColor=E5A000)
-
-![UNDER ACTIVE TESTING](https://img.shields.io/badge/UNDER_ACTIVE_TESTING-FCE4EC?style=flat-square&color=FCE4EC)
-
-![Debugging](https://img.shields.io/badge/⚙️_Debugging-E8DDFB?style=flat-square)
-![Integration Testing](https://img.shields.io/badge/🧪_Integration_Testing-DCEBFF?style=flat-square)
-![Improvements](https://img.shields.io/badge/🔧_Improvements-D9F5E5?style=flat-square)
-
-**⚡ Building • Testing • Refining**
-
-</div>
 
 
 
