@@ -5,6 +5,12 @@
   MESSENGER KIT
 </h1>
 
+<h1>
+  <a href="https://www.npmjs.com/package/messenger-kit">
+    <img src="https://img.shields.io/badge/MESSENGER%20KIT-v1.1.2-8B5CF6?style=for-the-badge&logo=npm&logoColor=white&labelColor=171329" />
+  </a>
+</h1>
+
 <p>
   <img src="https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
   <img src="https://img.shields.io/badge/BACKEND_%26_CLIENT_SDK-211A38?style=for-the-badge" />
