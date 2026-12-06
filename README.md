@@ -1,21 +1,17 @@
 <div align="center">
 
-<h1>
-  <img src="https://img.shields.io/badge/◈-8B5CF6?style=for-the-badge&labelColor=171329" />
-  MESSENGER KIT
-</h1>
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=800&size=36&duration=2800&pause=1000&color=FF5364&center=true&vCenter=true&width=850&height=70&lines=ALOKI+MESSENGER+KIT;MESSAGING+INFRASTRUCTURE;BACKEND+%2B+TYPESCRIPT+CLIENT+SDK" />
 
+<br/>
 
-<h1>
-  <a href="https://www.npmjs.com/package/messenger-kit">
-    <img src="https://img.shields.io/badge/MESSENGER%20KIT-v1.1.2-8B5CF6?style=for-the-badge&logo=npm&logoColor=white&labelColor=171329" />
-  </a>
-</h1>
+<img src="https://img.shields.io/badge/ALOKI-MESSENGER%20KIT-FF5364?style=for-the-badge&labelColor=101525" />
+<a href="https://www.npmjs.com/package/messenger-kit">
+<img src="https://img.shields.io/badge/NPM-v1.1.2-FF5364?style=for-the-badge&logo=npm&logoColor=white&labelColor=101525" />
+</a>
+<img src="https://img.shields.io/badge/TYPESCRIPT-READY-3178C6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=101525" />
+<img src="https://img.shields.io/badge/EXPRESS-5-FFFFFF?style=for-the-badge&logo=express&logoColor=white&labelColor=101525" />
 
-<p>
-  <img src="https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/BACKEND_%26_CLIENT_SDK-211A38?style=for-the-badge" />
-</p>
+<br/>
 
 <br/>
 
