@@ -1,26 +1,40 @@
 services:
   api:
     build: .
-    container_name: messenger-api-v1.2
+    container_name: messenger-kit-api
     ports:
-      - "4000:4000"
+      - "127.0.0.1:${PORT:-4000}:4000"
     env_file:
       - .env
     environment:
+      NODE_ENV: production
+      PORT: 4000
+
       DB_HOST: db
       DB_PORT: 3306
+      DB_USER: ${DB_USER:-messenger_api}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:-messengerv2}
+
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DB: ${MONGO_DB:-messenger}
     depends_on:
       db:
+        condition: service_healthy
+      mongo:
         condition: service_healthy
     restart: unless-stopped
 
   db:
     image: mariadb:12.3.3
+    container_name: messenger-kit-mariadb
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env}
       MARIADB_DATABASE: ${DB_NAME:-messengerv2}
       MARIADB_USER: ${DB_USER:-messenger_api}
       MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:3308:3306"
     volumes:
       - mariadb_data:/var/lib/mysql
     healthcheck:
@@ -30,5 +44,23 @@ services:
       retries: 20
     restart: unless-stopped
 
+  mongo:
+    image: mongo:8.0
+    container_name: messenger-kit-mongo
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test:
+        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
 volumes:
   mariadb_data:
+    name: messenger-kit-mariadb-data
+  mongodb_data:
+    name: messenger-kit-mongodb-data
