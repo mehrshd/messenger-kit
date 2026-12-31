@@ -1,13 +1,17 @@
-
 # Exclude everything by default
 *
 
 # Package metadata and documentation
 !package.json
 !README.md
+!LICENSE
 !.env.example
 
-# Compiled output
+# CLI
+!bin/
+!bin/**
+
+# Compiled backend and client
 !dist/
 !dist/**
 
