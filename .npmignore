@@ -1,0 +1,16 @@
+
+# Exclude everything by default
+*
+
+# Package metadata and documentation
+!package.json
+!README.md
+!.env.example
+
+# Compiled output
+!dist/
+!dist/**
+
+# Database migrations
+!migrations/
+!migrations/**
